@@ -44,6 +44,19 @@ Before starting this workflow, verify:
 
 # Workflow
 
+## 0. Pre-Training Baseline Evaluation (Recommended)
+
+Before generating the fine-tuning notebook, recommend that the user evaluate the **base model** first to establish a performance baseline. This baseline makes it possible to measure the impact of fine-tuning objectively.
+
+1. Suggest the following to the user:
+
+   > "Before fine-tuning, it's recommended to evaluate the base model to establish a performance baseline. This lets you compare results after training and quantify the improvement. You can use the `model-evaluation` skill to run this evaluation — would you like to do that now?"
+
+2. **If the user agrees:** Activate the `model-evaluation` skill. Once it completes, resume the finetuning workflow from Step 1.
+3. **If the user declines:** Note that the baseline evaluation was skipped, then proceed to Step 1.
+
+> **Note:** This step is recommended but not required. The fine-tuning workflow can proceed without it.
+
 ## 1. Notebook Setup
 
 ### 1.1 Directory Setup
@@ -118,6 +131,19 @@ Read the example notebook matching the finetuning strategy:
 
 - DON'T suggest moving to next steps before training completes
 - DON'T elaborate on the next steps unless the user specifically asks you about them.
+
+## 5. Post-Training Evaluation (Recommended)
+
+Once the user confirms that training is complete, recommend evaluating the fine-tuned model to measure its performance and compare it against the baseline.
+
+1. Suggest the following to the user:
+
+   > "Training is complete — great work! It's strongly recommended to evaluate your fine-tuned model now to see how it improved compared to the base model. You can use the `model-evaluation` skill to run this evaluation and get a side-by-side comparison. Would you like to do that?"
+
+2. **If the user agrees:** Activate the `model-evaluation` skill. Once it completes, you may continue to the next step of the plan (e.g., model deployment).
+3. **If the user declines:** Proceed to the next step of the plan.
+
+> **Note:** This step is recommended but not required. If the user ran a baseline evaluation in Step 0, the `model-evaluation` skill will automatically compare the fine-tuned model against the base model.
 
 ---
 
